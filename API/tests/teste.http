@@ -1,0 +1,22 @@
+@url_padrao =  http://localhost:5058
+
+
+### Listar todos os chamados
+GET {{url_padrao}}/api/chamado/listar
+
+### Cadastrar um novo chamado
+POST {{url_padrao}}/api/chamado/cadastrar
+Content-Type: application/json
+
+{
+    "descricao": "Trocar memórias"
+}
+
+###
+PATCH {{url_padrao}}/api/chamado/alterar/1
+
+###
+GET {{url_padrao}}/api/chamado/naoresolvidos
+
+###
+GET {{url_padrao}}/api/chamado/resolvidos
