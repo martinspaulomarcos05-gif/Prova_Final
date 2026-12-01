@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Chamado } from "../models/Chamado";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function CadastrarChamado() {
     const [descricao, setDescricao] = useState("");
+    const navigate = useNavigate();
 
     function submeterChamado(e: any) {
         e.preventDefault();
@@ -18,6 +20,7 @@ function CadastrarChamado() {
 
         try {
             const resposta = await axios.post("http://localhost:5058/api/chamado/cadastrar", chamado);
+            navigate("/");
             console.log(resposta.data);
         } catch (error) {
             console.log(error);
@@ -30,7 +33,7 @@ function CadastrarChamado() {
                 <h1>Cadastrar Chamado</h1>
                 <div>
                     <label>Descrição</label>
-                    <input type="text" onChange={(e) => setDescricao(e.target.value)} required />
+                    <input type="text" value={descricao} onChange={(e) => setDescricao(e.target.value)} required />
                 </div>
                 <button type="submit">Cadastrar</button>
             </form>
